@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SLAYS — Итоги года 2026</title>
+<meta name="claude:search" content="Интерактивный сайт церемонии премии SLAYS: 12 номинаций по порядку, у каждой четыре финалиста. Кнопка запускает долгий подсчёт голосов со сканером, затем победителя выделяет рамка и взрыв из 3D-кубов. Тёмный кибер-минимализм, изумрудные воксели, жидкий хром.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Unbounded:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050705;--em:#005E0C;--neon:#00E640;--vio:#9D4EDD;--tx:#e8efe9;--mut:#8a978c;--metal:linear-gradient(135deg,#e6ebe7,#39423a 35%,#aab5ab 60%,#2a312b);--hd:'Unbounded','Montserrat',system-ui,sans-serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box;margin:0}
+body{background-color:var(--bg);background-image:linear-gradient(rgba(0,230,64,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,230,64,.035) 1px,transparent 1px);background-size:44px 44px;color:var(--tx);font:400 16px/1.5 Inter,system-ui,sans-serif;overflow-x:hidden}
+body.lock{overflow:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:19;background:rgba(5,7,5,.7);backdrop-filter:blur(14px)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:calc(12px + env(safe-area-inset-top,0px)) 24px 12px;background:rgba(5,7,5,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(170,181,171,.15)}
+.logo{display:flex;align-items:center;gap:10px;font:900 17px var(--hd);letter-spacing:.08em}
+.logo svg{width:26px;height:26px}
+.links{display:flex;gap:28px}
+.links button{color:var(--mut);font-size:14px;transition:color .2s}
+.links button:hover{color:var(--neon)}
+.pill{border:1px solid var(--neon);color:var(--neon);padding:8px 16px;border-radius:999px;font-size:13px;transition:.2s}
+.pill:hover{background:var(--neon);color:#031004;box-shadow:0 0 24px rgba(0,230,64,.5)}
+main{position:relative;z-index:1}
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 20px 60px;overflow:hidden}
+#cubes{position:absolute;inset:0;perspective:900px}
+#cubes img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cw{position:absolute;animation:bob 6s ease-in-out infinite alternate}
+.cube{width:var(--s);height:var(--s);transform-style:preserve-3d;animation:spin var(--d) linear infinite;--h:calc(var(--s)/2)}
+.cube i{position:absolute;inset:0;border:1px solid var(--c);background:var(--b,rgba(0,94,12,.3));box-shadow:inset 0 0 14px var(--c),0 0 10px var(--c)}
+.cube i:nth-child(1){transform:translateZ(var(--h))}.cube i:nth-child(2){transform:rotateY(180deg) translateZ(var(--h))}.cube i:nth-child(3){transform:rotateY(90deg) translateZ(var(--h))}.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(var(--h))}.cube i:nth-child(5){transform:rotateX(90deg) translateZ(var(--h))}.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(var(--h))}
+@keyframes spin{to{transform:rotateX(360deg) rotateY(360deg)}}
+@keyframes bob{to{translate:0 -22px}}
+.hero h1,.hero p,.hero .cta{position:relative;z-index:2}
+h1{font:900 clamp(64px,16vw,200px)/1 var(--hd);letter-spacing:-.02em;background:linear-gradient(180deg,#f4f8f5 10%,#7e8a80 48%,#e1e8e2 70%,#3a443b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 30px rgba(0,230,64,.4))}
+.hero p{margin:22px 0 38px;font:500 clamp(14px,2.2vw,22px) var(--hd);color:var(--neon);letter-spacing:.3em;text-shadow:0 0 18px rgba(0,230,64,.6)}
+.cta{font:700 15px var(--hd);letter-spacing:.08em;padding:18px 38px;border-radius:4px;color:#031004;background:linear-gradient(135deg,#00E640,#00a82d);box-shadow:0 0 36px rgba(0,230,64,.45),inset 0 1px 0 rgba(255,255,255,.4);transition:.25s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 0 56px rgba(0,230,64,.75)}
+.cta:disabled{opacity:.6;cursor:default;transform:none;box-shadow:none;background:#142016;color:var(--neon)}
+.ghost{font:700 13px var(--hd);padding:17px 26px;border-radius:4px;border:1px solid rgba(170,181,171,.5);transition:.2s}
+.ghost:hover:not(:disabled){border-color:var(--neon);color:var(--neon);box-shadow:0 0 24px rgba(0,230,64,.35)}
+.ghost:disabled{opacity:.35;cursor:default}
+section{max-width:1200px;margin:0 auto;padding:90px 24px 20px}
+.sh{font:700 clamp(24px,4vw,44px) var(--hd);text-align:center;margin-bottom:44px;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.card,.nm{border:1px solid transparent;background:linear-gradient(#0b110b,#060906) padding-box,var(--metal) border-box;border-radius:10px}
+.card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:34px 12px 22px;min-height:250px;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-5px);box-shadow:0 0 44px rgba(0,230,64,.25),0 0 70px rgba(157,78,221,.2)}
+.num{position:absolute;top:12px;left:14px;font:700 13px var(--hd);color:var(--neon)}
+.ico svg{width:92px;height:92px;filter:drop-shadow(0 0 8px rgba(0,230,64,.7))}
+.card h3{font:700 clamp(14px,1.5vw,17px)/1.25 var(--hd)}
+.big{min-height:380px;gap:18px;border-width:2px;box-shadow:0 0 60px rgba(0,94,12,.35)}
+.big .ico svg{width:150px;height:150px}
+.big h3{font-size:clamp(22px,3vw,34px)}
+.big:nth-child(1):hover{box-shadow:0 0 60px rgba(157,78,221,.4),0 0 80px rgba(0,230,64,.2)}
+.hint{font-size:13px;color:var(--mut)}
+.bd{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px;background:rgba(0,230,64,.12);border:1px solid var(--neon);color:var(--neon)}
+.bd svg,.crw svg{width:16px;height:12px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:80px 20px 60px}
+#reset{position:fixed;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:15;font-size:11px;color:var(--mut);opacity:.3;padding:6px 10px;transition:opacity .2s}
+#reset:hover{opacity:1}
+#modal{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:calc(24px + env(safe-area-inset-top,0px)) 12px calc(20px + env(safe-area-inset-bottom,0px));background:rgba(3,6,3,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);overflow:auto}
+#modal.open{display:flex}
+.vp{position:absolute;z-index:4;pointer-events:none;opacity:0;background:var(--c);box-shadow:0 0 10px var(--c)}
+#close{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));right:20px;font-size:22px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(170,181,171,.4);z-index:4}
+#close:hover{border-color:var(--neon);color:var(--neon)}
+.mh{display:flex;align-items:center;gap:18px;position:relative;z-index:2}
+.mh svg{width:72px;height:72px;filter:drop-shadow(0 0 10px rgba(0,230,64,.7))}
+.mh small{font:700 13px var(--hd);color:var(--vio);letter-spacing:.1em}
+.mh h2{font:900 clamp(22px,4vw,44px) var(--hd);background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+#grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:min(92vw,calc((100vh - 230px)*4 + 36px))}
+.nm{position:relative;aspect-ratio:1/1;overflow:hidden;background-color:#000;transition:transform .9s ease,box-shadow .9s ease,border-color .9s ease,filter .9s ease}
+.nm img,.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph{display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,rgba(0,94,12,.7),#000 72%)}
+.ph svg{width:68%;height:68%;fill:#04210a;stroke:var(--neon);stroke-width:2;filter:drop-shadow(0 0 8px var(--neon))}
+.inf{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 9px;background:linear-gradient(transparent,rgba(0,0,0,.9) 55%)}
+.nn{font:700 clamp(13px,1.5vw,22px) var(--hd);margin-bottom:5px;overflow-wrap:anywhere}
+.bar{height:6px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden}
+.bar u{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--em),var(--neon));box-shadow:0 0 12px var(--neon);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.pc{margin-top:4px;min-height:1.2em;font:700 clamp(18px,2.6vw,38px) var(--hd);color:#8f9a91;opacity:0;transition:opacity .8s ease}
+.shown .pc{opacity:1}
+.nm::after{content:"";position:absolute;inset:0;border:3px solid var(--neon);box-shadow:inset 0 0 22px rgba(0,230,64,.45);opacity:0;pointer-events:none;transition:opacity .9s ease}
+.crw{display:flex;opacity:0;transition:opacity .8s ease;position:absolute;top:8px;left:8px;width:clamp(30px,3.6vw,50px);aspect-ratio:1;justify-content:center;align-items:center;font:900 clamp(18px,2.6vw,34px)/1 var(--hd);padding:0;background:linear-gradient(180deg,#7dffa0,var(--neon) 50%,#00a82d);color:#031004;clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px));z-index:2}
+.win{border-color:var(--neon);box-shadow:0 0 40px rgba(0,230,64,.55),0 0 90px rgba(0,230,64,.2);transform:scale(1.03);z-index:3}
+.win::after,.win .crw{opacity:1}
+.win .pc{color:var(--neon)}
+.nm img,.nm .ph,.nm .bar,.nm .nn{transition:filter .9s ease,color .9s ease}
+.dim{transform:scale(.97)}
+.suspense .nm{filter:brightness(.62);transition:filter .14s linear,box-shadow .14s linear}
+.suspense .nm.spot{filter:brightness(1.12);box-shadow:0 0 0 2px var(--neon),0 0 26px rgba(0,230,64,.35)}
+.dim img,.dim .ph{filter:grayscale(100%) brightness(.45)}
+.dim .bar{filter:grayscale(100%) brightness(.6)}
+.dim .nn{color:#9aa39c}
+.row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;position:relative;z-index:2}
+.ref{max-width:none;padding:100px 0 30px}
+.refbox{display:grid;grid-template-columns:1fr clamp(48px,13%,140px) 1fr;align-items:center;width:min(92vw,1060px);margin:0 auto}
+.arrow{display:block;width:90%;height:auto;margin:0 auto;transform:rotate(-3deg);filter:drop-shadow(0 3px 0 rgba(0,0,0,.55)) drop-shadow(0 0 10px rgba(255,42,42,.35))}
+@media(max-width:1000px){.g5{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:800px){.links button:not(:last-child){display:none}.g5{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}.big{min-height:280px}#grid{grid-template-columns:1fr 1fr}nav{padding-left:14px;padding-right:14px}}
+@media(prefers-reduced-motion:reduce){.cw,.cube{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<nav>
+  <div class="logo"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z" fill="#005E0C" stroke="#00E640" stroke-width="1.4"/><path d="M12 2v10M3 7l9 5 9-5" fill="none" stroke="#00E640" stroke-width="1.2"/></svg>SLAYS</div>
+  <div class="links"><button data-t="top">О премии</button><button data-t="noms">Номинации</button><button data-t="finals">Главные номинации</button><button data-t="idea">Идея</button></div>
+  <button class="pill" id="fs">Режим презентации</button>
+</nav>
+<main>
+  <header class="hero" id="top">
+    <div id="cubes"></div>
+    <h1>SLAYS</h1>
+    <p>ИТОГИ ГОДА 2026</p>
+    <button class="cta" data-t="noms">СМОТРЕТЬ РЕЗУЛЬТАТЫ</button>
+  </header>
+  <section id="noms"><h2 class="sh">НОМИНАЦИИ SLAYS</h2><div class="g5" id="primG"></div></section>
+  <section id="finals"><h2 class="sh">ГЛАВНЫЕ НОМИНАЦИИ</h2><div class="g2" id="mainG"></div></section>
+  <section id="idea" class="ref"><div class="refbox">
+    <div class="nm" id="refL"></div>
+    <svg class="arrow" viewBox="0 0 200 100" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 68C46 30 96 22 142 46" stroke="#5a0000" stroke-width="24"/>
+      <path d="M124 14 198 51 132 90 146 54Z" fill="#E60000" stroke="#5a0000" stroke-width="6"/>
+      <path d="M10 68C46 30 96 22 142 46" stroke="#FF2A2A" stroke-width="17"/>
+      <path d="M16 61C48 27 94 19 136 40" stroke="#ff9a9a" stroke-width="3" opacity=".7"/>
+      <path d="M131 24 180 50 137 77 147 54Z" fill="#FF2A2A"/>
+    </svg>
+    <div class="nm" id="refR"></div>
+  </div></section>
+  <footer>SLAYS 2026</footer>
+</main>
+<button id="reset">Сбросить прогресс</button>
+<div id="modal" role="dialog" aria-modal="true">
+  <button id="close" aria-label="Закрыть">✕</button>
+  <div class="mh"><div id="mi"></div><div><small id="mn"></small><h2 id="mt"></h2></div></div>
+  <div id="grid"></div>
+  <div class="row"><button class="cta" id="reveal">ПОКАЗАТЬ РЕЗУЛЬТАТЫ</button><button class="ghost" id="next">СЛЕДУЮЩАЯ НОМИНАЦИЯ →</button></div>
+</div>
+
+<script>
+/* ============================================================
+   ДАННЫЕ. Редактируйте только этот блок.
+   ============================================================ */
+const HERO_IMG = ''; // путь к картинке первого экрана, например 'hero.png'; пусто = 3D-кубы
+
+/* Воксельные иконки 12×12. Буквы: E тёмный изумруд, e изумруд, n неон, w светлый блик,
+   c хром, k тёмный хром, v фиолетовый, p светло-фиолетовый, '.' пусто. Строки разделены '/'. */
+const ICONS = {
+  rocket:'.....nn...../....nccn..../....ccwc..../....cnnc..../....cnnc..../...cccccc.../..eccccccE../..ee.cc.EE../..e..kk..E../.....vv...../....vnnv....',
+  mic:'....cccc..../n..ccwccc..n/v.nckckck.nv/v.nkckckc.nv/n..cccccc..n/....cccc...../.....ee...../.....ee...../....eeee..../...EEEEEE.../..kkkkkkkk../............',
+  hourglass:'..cccccccc.../...eennee.../....enne..../.....nn...../.....ee...../......p...../.....ee...../....eeee..../...eeEEee.../..eeeeeeee../..eeeeeeee../..cccccccc..',
+  plane:'............/...........c/........cccc/.....ccccwcc/..ccccckcccc/.nncccckccc./...vvvckcc../.....vvkc.../.......vk.../........v.../............',
+  gamepad:'............/............/..cccccccc../.cccccccccc./cckccncncvvc/ckkkcncncvcc/cckccncncvvc/.cccccccccc./.ccc.EEEE.cc/.cc........c/............/............',
+  gem:'..........n./.........nnn/..........n./..ccwwcc..n./.ccwwccck.n./cccccccccc../.kcccccck.../..kccccck.../...kccck..../....kck...../.....k....../............',
+  lens:'..........pp/...cccccc.vp/..ckEEEEkc../.ckEeeeeEkc./.kEennneEkc./.kEenwnneEk./.kEennneEkc./.ckEeeeeEkc./..ckEEEEkc../...cccccc.../............/............',
+  bunny:'............/..cc....cc../.ckkc..ckkc./.cvvc..cnnc./.cnnc..cnnc./.cnnc..cnnc./.cnnc..cnnc./.ckkc..ckkc./..cccvvccc../..kkkkkkkk../............/............',
+  shield:'cccccccccccc/ckEEEEEEEEkc/ckEEEnnEEEkc/ckEEnwwnEEkc/ckEEnwwnEEkc/ckEEEnnEEEkc/.ckEEEEEEkc./.ckEEEEEEkc./..ckEEEEkc../...ckEEkc.../....ckkc..../.....cc.....',
+  flame:'.....v....../.....vv...../....vvpv..../...vvnpvv.../..vvnnnpvv../..vnnwwnnv../.ennwwwwnne./.eennwwnnee./.eeennnneee./..eeeeeeee../...EEEEEE.../....EEEE....',
+  queen:'............/............/p....pp....p/c....cc....c/cc..cccc..cc/ccc.cwwc.ccc/cccccwwccccc/cnnccvvccnnc/ckkkkkkkkkkc/.cccccccccc./............/............',
+  king:'............/n....nn....n/c....cc....c/cc...cc...cc/ccc.cccc.ccc/cccckkkkcccc/cnncnwwncnnc/kcccccccccck/kkkkkkkkkkkk/EEEEEEEEEEEE/............/............'
+};
+const PAL={E:'#005E0C',e:'#00B52E',n:'#00E640',w:'#c4ffd2',c:'#cfd6d0',k:'#5b665d',v:'#9D4EDD',p:'#cfa6f5'};
+// Каждая клетка = воксель: цветной куб с бликом сверху и тенью снизу
+const vox = s => '<svg viewBox="0 0 60 60" shape-rendering="crispEdges">' + s.split('/').map((r, y) =>
+  [...r.padEnd(12, '.')].map((ch, x) => PAL[ch] ? `<g transform="translate(${x * 5} ${y * 5})"><rect width="4.8" height="4.8" fill="${PAL[ch]}"/><rect width="4.8" height="1.6" fill="#fff" opacity=".35"/><rect y="3.4" width="4.8" height="1.4" fill="#000" opacity=".3"/></g>` : '').join('')).join('') + '</svg>';
+
+/* ============================================================
+   БАЗА УЧАСТНИКОВ — МЕНЯЙТЕ ФОТО ЗДЕСЬ
+   Один ID = один человек. Фото меняется сразу во всех номинациях.
+   Пустой photo: показывается силуэт. Проверьте привязку фото по именам файлов.
+   ============================================================ */
+const PEOPLE = {
+  "p01": {
+    "name": "Амелина Алена",
+    "photo": "images/алёна  кубч.png"
+  },
+  "p02": {
+    "name": "Вадивасов Семен",
+    "photo": "images/семёнпазнякс кубч.png"
+  },
+  "p03": {
+    "name": "Губина Арина",
+    "photo": "images/арина кубч.png"
+  },
+  "p04": {
+    "name": "Замятин Степан",
+    "photo": "images/стёпа кубч.png"
+  },
+  "p05": {
+    "name": "Захаров Артем",
+    "photo": "images/артём кубч.png"
+  },
+  "p06": {
+    "name": "Иванов Максим",
+    "photo": "images/макс кубч.png"
+  },
+  "p07": {
+    "name": "Исмиев Онур",
+    "photo": "images/онур кубч.png"
+  },
+  "p08": {
+    "name": "Килочко Яна",
+    "photo": "images/яна кубч.png"
+  },
+  "p09": {
+    "name": "Лазарева Полина",
+    "photo": "images/полинкаЛ.png"
+  },
+  "p10": {
+    "name": "Малютина Полина",
+    "photo": "images/полина кубч.png"
+  },
+  "p11": {
+    "name": "Надутова Ангелина",
+    "photo": "images/ангелина  кубч.png"
+  },
+  "p12": {
+    "name": "Постнов Даниил",
+    "photo": "images/Данил.png"
+  },
+  "p13": {
+    "name": "Приказчиков Иван",
+    "photo": "images/приказчиков кубч.png"
+  },
+  "p14": {
+    "name": "Тарасов Семен",
+    "photo": "images/семён кубч.png"
+  },
+  "p15": {
+    "name": "Филимонов Степан",
+    "photo": "images/стёпк кубч.png"
+  },
+  "p16": {
+    "name": "Храмов Вадим",
+    "photo": "images/вадимч кубч.png"
+  },
+  "p17": {
+    "name": "Шевченко Влад",
+    "photo": "images/влад кубч.png"
+  },
+  "p18": {
+    "name": "Шевченко Владислав",
+    "photo": "images/влад кубч.png"
+  },
+  "p19": {
+    "name": "Шевченко Кирилл",
+    "photo": "images/кирилл кубч.png"
+  }
+};
+
+// Номинации: N(номер, название, иконка, проценты, индекс победителя 0–3, ID участников).
+const N = (n, title, icon, pcts, w, ids) => ({
+  id: 'n' + n, category: n > 10 ? 'main' : 'primary', title, iconSvg: vox(ICONS[icon]),
+  nominees: ids.map((id, j) => {
+    const person = PEOPLE[id];
+    return { id, name: person.name, photo: person.photo, percent: pcts[j], isWinner: j === w };
+  })
+});
+const NOMINATIONS = [
+  N(1, 'ПРОРЫВ ГОДА', 'rocket', [8, 8, 13, 8], 2, ['p14', 'p07', 'p19', 'p04']), 
+  N(2,  'ЛИПСИНГ ГОДА',    'mic',       [30,13,4,26], 0, ['p01', 'p04', 'p07', 'p08']),
+  N(3,  'ПРОГУЛЬЩИК ГОДА', 'hourglass', [8,13,26,21], 2, ['p04', 'p06', 'p07', 'p16']),
+  N(4,  'ТГК ГОДА',        'plane',     [17,17,13,13], 0, ['p17', 'p01', 'p19', 'p04']),
+  N(5,  'НПС ГОДА',        'gamepad',   [8,34,8,39], 3, ['p02', 'p11', 'p13', 'p05']),
+  N(6,  'GLOW UP ГОДА',    'gem',       [17,13,13,26], 3, ['p12', 'p19', 'p13', 'p14']),
+  N(7,  'ФОТО ГОДА',       'lens',      [17,34,8,21], 1, ['p07', 'p16', 'p14', 'p10']),
+  N(8,  'ЗАЙКА ГОДА',      'bunny',     [8,26,30,21], 2, ['p09', 'p10', 'p11', 'p08']),
+  N(9,  'ГЕРОЙ ГОДА',      'shield',    [47,8,8,21], 2, ['p19', 'p16', 'p15', 'p14']),
+  N(10, 'ХАРИЗМА ГОДА',    'flame',     [8,65,8,4], 1, ['p07', 'p16', 'p14', 'p04']),
+  N(11, 'SLAYS QUEEN',     'queen',     [8,47,17,13], 1, ['p03', 'p01', 'p10', 'p08']),
+  N(12, 'SLAYS KING',      'king',      [17,8,34,8], 2, ['p19', 'p15', 'p16', 'p18'])
+];
+
+/* ============================================================
+   КОД
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const win = n => n.nominees.find(x => x.isWinner) || n.nominees.reduce((a, b) => b.percent > a.percent ? b : a);
+const STEPS = [140,140,140,140,140,220,220,300,300,550,650,800];  // сколько мс подсвечена каждая карточка: прожектор замедляется (~3,7 с)
+const HOLD = 350, PCT_DELAY = 800;   // пауза на победителе перед финалом; задержка появления процентов после выделения, мс
+const SIL = '<div class="ph"><svg viewBox="0 0 100 100"><circle cx="50" cy="36" r="17"/><path d="M16 96c0-26 15-38 34-38s34 12 34 38z"/></svg></div>';
+const CR = '<svg viewBox="0 0 7 5" shape-rendering="crispEdges" fill="currentColor"><path d="M0 0h1v1h1v1h1V0h1v2h1V1h1V0h1v5H0z"/></svg>';
+let done = {}, cur = null, run = 0;   // прогресс только в памяти вкладки: после обновления страницы всё снова закрыто
+
+/* Hero: 3D-кубы */
+(function () {
+  const box = $('#cubes');
+  if (HERO_IMG) { box.innerHTML = `<img src="${HERO_IMG}" alt="">`; return; }
+  for (let i = 0; i < 16; i++) {
+    const a = Math.random() * 6.28, r = .3 + Math.random() * .7, s = 18 + Math.random() * 54, c = i % 6 === 0 ? '#9D4EDD' : '#00E640';
+    box.insertAdjacentHTML('beforeend', `<div class="cw" style="left:${50 + Math.cos(a) * r * 46}%;top:${50 + Math.sin(a) * r * 42}%;animation-delay:-${Math.random() * 6}s"><div class="cube" style="--s:${s}px;--c:${c};--d:${14 + Math.random() * 18}s"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>`);
+  }
+})();
+
+/* Фон: парящие пиксели */
+(function () {
+  const cv = $('#bg'), x = cv.getContext('2d'); let W, H;
+  const d = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), s: 2 + Math.random() * 3, v: .0003 + Math.random() * .0008, p: Math.random() * 6, u: Math.random() < .1 }));
+  const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
+  addEventListener('resize', size); size();
+  (function f(t) {
+    x.clearRect(0, 0, W, H);
+    d.forEach(q => { q.y -= q.v; if (q.y < -.02) { q.y = 1.02; q.x = Math.random(); } x.globalAlpha = .25 + .35 * Math.sin(t / 900 + q.p) ** 2; x.fillStyle = q.u ? '#9D4EDD' : '#00E640'; x.fillRect(q.x * W, q.y * H, q.s, q.s); });
+    requestAnimationFrame(f);
+  })(0);
+})();
+
+/* Карточки на странице */
+function render() {
+  const st = n => done[n.id] ? `<span class="bd">${CR}${win(n).name}</span>` : '<span class="hint">Нажмите, чтобы открыть финалистов</span>';
+  const card = (n, cls) => `<button class="card ${cls}" data-id="${n.id}"><span class="num">${String(NOMINATIONS.indexOf(n) + 1).padStart(2, '0')}</span><span class="ico">${n.iconSvg}</span><h3>${n.title}</h3>${st(n)}</button>`;
+  $('#primG').innerHTML = NOMINATIONS.filter(n => n.category === 'primary').map(n => card(n, '')).join('');
+  $('#mainG').innerHTML = NOMINATIONS.filter(n => n.category === 'main').map(n => card(n, 'big')).join('');
+}
+
+/* Модальное окно */
+const paint = (el, v) => { el.querySelector('u').style.width = v + '%'; el.querySelector('.pc').textContent = v + '%'; };
+function open(id) {
+  cur = NOMINATIONS.find(n => n.id === id); if (!cur) return;
+  run++; $('#grid').className = '';
+  const idx = NOMINATIONS.indexOf(cur);
+  $('#mi').innerHTML = cur.iconSvg; $('#mt').textContent = cur.title;
+  $('#mn').textContent = `НОМИНАЦИЯ ${String(idx + 1).padStart(2, '0')} / ${NOMINATIONS.length}`;
+  $('#grid').innerHTML = cur.nominees.map(n =>
+    `<div class="nm">${n.photo ? `<img src="${n.photo}" alt="${n.name}" onerror="this.outerHTML=SIL">` : SIL}<div class="inf"><div class="nn">${n.name}</div><div class="bar"><u></u></div><div class="pc"></div></div><div class="crw">W</div></div>`).join('');
+  const b = $('#reveal'); b.disabled = false; b.textContent = 'ПОКАЗАТЬ РЕЗУЛЬТАТЫ';
+  $('#next').style.display = idx === NOMINATIONS.length - 1 ? 'none' : ''; $('#next').disabled = false;
+  $('#modal').classList.add('open'); document.body.classList.add('lock'); $('#close').focus();
+  if (done[cur.id]) { highlight(false); showPct(); }
+}
+const next = () => { const i = NOMINATIONS.indexOf(cur); if (cur && i < NOMINATIONS.length - 1 && !$('#next').disabled) open(NOMINATIONS[i + 1].id); };
+function close() { run++; $('#modal').classList.remove('open'); document.body.classList.remove('lock'); cur = null; render(); }
+/* Сценарий: фаза 1 — выделение победителя (0.9 с), пауза, фаза 2 — итоговые проценты и шкалы без перебора цифр */
+const cards = () => [...document.querySelectorAll('#grid .nm')];
+function highlight(fx) {
+  const w = win(cur);
+  cards().forEach((el, i) => { const k = cur.nominees[i] === w; el.classList.toggle('win', k); el.classList.toggle('dim', !k); });
+  edgeVox($('#grid .win'), fx);
+}
+function showPct() {
+  cards().forEach((el, i) => paint(el, cur.nominees[i].percent));
+  $('#grid').classList.add('shown');
+  done[cur.id] = 1;
+  $('#reveal').disabled = true; $('#reveal').textContent = 'Результаты объявлены'; $('#next').disabled = false;
+}
+function reveal() {
+  if (!cur || $('#reveal').disabled) return;
+  const id = ++run, c = cur, els = cards(), n = els.length, wi = c.nominees.indexOf(win(c)), last = STEPS.length;
+  const alive = () => id === run && cur === c;
+  const at = k => ((wi - (last - k)) % n + n) % n;      // карточка на шаге k; на последнем шаге это победитель
+  $('#reveal').disabled = true; $('#next').disabled = true;
+  $('#grid').classList.add('suspense');
+  const step = k => {
+    if (!alive()) return;
+    els.forEach((el, i) => el.classList.toggle('spot', i === at(k)));
+    if (k < last) { setTimeout(() => step(k + 1), STEPS[k]); return; }
+    setTimeout(() => {                                    // свет остановился на победителе: финал
+      if (!alive()) return;
+      $('#grid').classList.remove('suspense'); els.forEach(el => el.classList.remove('spot'));
+      highlight(true);
+      setTimeout(() => { if (alive()) showPct(); }, PCT_DELAY);
+    }, HOLD);
+  };
+  step(0);
+}
+/* Лёгкие воксели по краям карточки победителя */
+function edgeVox(el, fx) {
+  const g = $('#grid'), L = el.offsetLeft, Tp = el.offsetTop, W = el.offsetWidth, H = el.offsetHeight, cols = ['#00E640', '#00E640', '#7dffa0'];
+  for (let i = 0; i < 22; i++) {
+    const side = i % 4, f = Math.random(), s = 5 + Math.random() * 7, o = 6 + Math.random() * 10, c = i % 8 === 0 ? '#9D4EDD' : cols[i % 3];
+    const x = side === 0 || side === 2 ? L + f * W : side === 1 ? L + W + o : L - o - s;
+    const y = side === 1 || side === 3 ? Tp + f * H : side === 0 ? Tp - o - s : Tp + H + o;
+    const p = document.createElement('i'); p.className = 'vp';
+    p.style.cssText = `left:${x}px;top:${y}px;width:${s}px;height:${s}px;--c:${c}`;
+    g.append(p);
+    p.animate([{ opacity: 0, transform: 'scale(.3)' }, { opacity: .9, transform: 'scale(1)' }], { duration: fx ? 700 : 1, delay: fx ? 250 + i * 35 : 0, fill: 'forwards', easing: 'ease-out' });
+  }
+}
+
+/* События */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-t],[data-id]'); if (!t || t.closest('#modal')) return;
+  if (t.dataset.t === 'top') scrollTo({ top: 0, behavior: 'smooth' });
+  else if (t.dataset.t === 'idea') scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+  else if (t.dataset.t) document.getElementById(t.dataset.t).scrollIntoView({ behavior: 'smooth' });
+  else open(t.dataset.id);
+});
+$('#close').onclick = close; $('#reveal').onclick = reveal; $('#next').onclick = next;
+addEventListener('keydown', e => {
+  if (!$('#modal').classList.contains('open')) return;
+  if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') next();
+});
+$('#fs').onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} };
+document.addEventListener('fullscreenchange', () => { $('#fs').textContent = document.fullscreenElement ? 'Выйти из режима' : 'Режим презентации'; });
+let rt;   // сброс прогресса: два клика, чтобы не стереть случайно
+$('#reset').onclick = function () {
+  if (this.dataset.ask) { done = {}; render(); delete this.dataset.ask; this.textContent = 'Сбросить прогресс'; clearTimeout(rt); return; }
+  this.dataset.ask = 1; this.textContent = 'Нажмите ещё раз, чтобы сбросить';
+  rt = setTimeout(() => { delete this.dataset.ask; this.textContent = 'Сбросить прогресс'; }, 3000);
+};
+const REF = { refL: 'images/ref_original.png', refR: 'images/ref_adapted.png' };   // картинки секции «Идея»
+for (const k in REF) $('#' + k).innerHTML = `<img src="${REF[k]}" alt="" onerror="this.outerHTML=SIL">`;
+render();
+</script>
+</body>
+</html>
